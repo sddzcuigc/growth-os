@@ -30,7 +30,8 @@ try {
     await page.getByRole('button',{name:'旋转森林'}).click();
     const rotated=await readFrame();
     assert.ok(rotated.some((x,i)=>x!==initial[i]),'rotation must change the rendered scene');
-    await page.locator('#journeyNext').click();
+    await page.locator('.legacy-practice summary').click();
+    await page.locator('#legacyGoalPicker').click();
     await page.getByRole('button',{name:'观察和找答案'}).click();
     await page.locator('#journeyDialog [data-goal="learning-exhibit"]').click();
     await page.locator('#journeySteps li[aria-current="step"]').filter({hasText:'练本领'}).waitFor();
@@ -46,6 +47,7 @@ try {
     await page.getByRole('button',{name:'保存这次尝试'}).click();
     await page.reload();
     await page.getByRole('button',{name:'查看成果与复盘',exact:true}).waitFor();
+    await page.locator('.legacy-practice summary').click();
     while (await page.locator('#dailyTaskList [data-daily-task]').count()){
       await page.locator('#dailyTaskList [data-daily-task]').first().click();
       await page.locator('#waterSkill').click();

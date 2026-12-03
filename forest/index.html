@@ -91,6 +91,7 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
 <link rel="stylesheet" href="forest-design.css?v=27">
 <link rel="stylesheet" href="themes.css?v=27">
 <link rel="stylesheet" href="realm.css?v=28">
+<link rel="stylesheet" href="growth-workspace.css?v=29">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cui-growth-theme")==="blocks"?"blocks":"forest"}catch{}</script>
 </head>
 <body data-view="home"><div id="fileHelp" class="file-help" hidden><h1>打开完整的成长森林</h1><p>请双击同一文件夹里的「启动成长森林.cmd」。技能、浇水、备份和家长工具都在完整应用中。</p><a href="http://127.0.0.1:8787/">已经启动，进入完整应用</a><p>技能树总览是一份只读课程资料，不能记录练习。</p></div><script>if(location.protocol==='file:'){document.documentElement.classList.add('file-mode');document.getElementById('fileHelp').hidden=false}</script>
@@ -142,12 +143,17 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
 <ol id="journeySteps" class="journey-steps" aria-label="成长路线">
   <li><i></i>选目标</li><li><i></i>练本领</li><li><i></i>做项目</li><li><i></i>看成果</li>
 </ol>
-<div class="home-workspace"><article class="card pad adventure">
-        <div class="head"><div><h2>动手练一练</h2><p>从已有技能里选一项，练过再记录。</p></div><button class="text-button" data-view="review">复习清单</button><span class="pill" id="dailyTaskProgress">正在计算</span></div>
+<section id="growthPractice" aria-labelledby="growthTodayTitle">
+  <header class="growth-today-head"><div><h2 id="growthTodayTitle">我的一天</h2><span id="growthTodayProgress" aria-live="polite"></span></div><button class="action" data-growth-plan type="button">成长计划</button></header>
+  <div id="growthToday"></div>
+</section>
+<div class="home-workspace"><details class="card pad adventure legacy-practice">
+        <summary>已有技能复习</summary>
+        <div class="head"><button class="text-button" data-view="review">复习清单</button><button class="text-button" id="legacyGoalPicker" type="button">旧项目目标</button><span class="pill" id="dailyTaskProgress">正在计算</span></div>
         <div class="adventure-path" id="dailyTaskList"><div class="mission"><div class="mission-icon"></div><div><b>正在生成今日成长任务</b><p>根据已有技能安排练习。</p></div><div class="check">…</div></div></div>
         <div class="task-engine-note" id="taskEngineNote">练过再记录。能不能独立完成，放到真实项目里试一试。</div>
 
-      </article><article class="card page-panel project-showcase"><div class="head"><div><span class="section-kicker">把小技能组合起来</span><h2>做一件真的事</h2><p>做饭、观察、搭建作品。用项目检验学会了什么。</p></div><button class="text-button" data-view="projects">全部项目 →</button></div><div class="project-grid" id="projectShowcase"></div></article></div><div class="home-next"><button class="text-button" data-view="forest">查看我的技能</button><button class="text-button" data-view="growth">看看这次成长</button></div></section><section class="view" id="view-forest"><article class="card page-panel"><div class="page-head"><div><h2>我的技能</h2><p>每棵树是一类能力。点开一个小技能，查看做法或记录练习。</p></div><div class="page-actions"><button class="action" data-open-roadmap>找小技能</button><button class="action primary" id="addSkillTop">自己添加</button><button class="action" id="addTreeTop">种一棵树</button><button class="action" data-view="atlas">技能清单</button></div></div><div class="forest-world" id="forestWorld"></div></article></section><section class="view" id="view-projects"><div class="page-title"><div><h2>在真实项目里，试试身手。</h2><p>先看想做成什么，再拆成小技能。做完留下结果和下一步。</p></div></div><div class="project-collection" id="projectCollection"></div></section><section class="view" id="view-growth"><div class="page-title"><div><h2>我做成了什么</h2><p>每次动手都有足迹；能不能独立完成，要在真实任务里检验。</p></div><button class="action" data-view="review">去复习</button></div><div class="growth-overview"><article class="card weekly-card"><div class="weekly-head"><div><div class="reward-title">本周成长</div><div class="goal-text" id="weekGoalText">正在读取本周目标</div></div><span class="pill" id="weekRange">本周</span></div><div class="week-progress"><div class="week-ring" id="weekRing"><b id="weekProgress">0%</b></div><div class="week-summary" id="weekSummary">每次真实浇水都会进入本周报告。</div></div><div class="week-bars"><div class="week-line"><span>练习时间</span><i id="weekMinuteBar"></i><b id="weekMinutes">0分</b></div><div class="week-line"><span>复习次数</span><i id="weekReviewBar"></i><b id="weekReviews">0次</b></div></div></article><aside class="card page-panel timeline"><div class="page-head"><div><span class="kicker2">HISTORY</span><h2>成长足迹</h2></div></div><div id="timelineList"></div></aside></div><details class="growth-details"><summary>查看徽章、奖励与统计</summary><div class="growth-extras"><div class="resources-row"><span class="growth-profile"><span id="level">LV.8</span><span id="rank">果实收集者</span><span class="xp"><i id="xpBar"></i></span><span id="xpLabel">640 / 1000 XP</span></span><span class="resource"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+      </details><article class="card page-panel project-showcase"><div class="head"><div><span class="section-kicker">把小技能组合起来</span><h2>做一件真的事</h2><p>做饭、观察、搭建作品。用项目检验学会了什么。</p></div><button class="text-button" data-view="projects">全部项目 →</button></div><div class="project-grid" id="projectShowcase"></div></article></div><div class="home-next"><button class="text-button" data-view="forest">查看我的技能</button><button class="text-button" data-view="growth">看看这次成长</button></div></section><section class="view" id="view-forest"><article class="card page-panel"><div class="page-head"><div><h2>我的技能</h2><p>每棵树是一类能力。点开一个小技能，查看做法或记录练习。</p></div><div class="page-actions"><button class="action" data-open-roadmap>找小技能</button><button class="action primary" id="addSkillTop">自己添加</button><button class="action" id="addTreeTop">种一棵树</button><button class="action" data-view="atlas">技能清单</button></div></div><div class="forest-world" id="forestWorld"></div></article></section><section class="view" id="view-projects"><div class="page-title"><div><h2>在真实项目里，试试身手。</h2><p>先看想做成什么，再拆成小技能。做完留下结果和下一步。</p></div></div><div class="project-collection" id="projectCollection"></div></section><section class="view" id="view-growth"><div class="page-title"><div><h2>我做成了什么</h2><p>每次动手都有足迹；能不能独立完成，要在真实任务里检验。</p></div><button class="action" data-view="review">去复习</button></div><section class="growth-practice-history" aria-labelledby="growthHistoryTitle"><div class="growth-today-head"><h2 id="growthHistoryTitle">我的活动记录</h2><button class="action" data-growth-plan type="button">查看成长计划</button></div><div id="growthHistory"></div></section><div class="growth-overview"><article class="card weekly-card"><div class="weekly-head"><div><div class="reward-title">本周成长</div><div class="goal-text" id="weekGoalText">正在读取本周目标</div></div><span class="pill" id="weekRange">本周</span></div><div class="week-progress"><div class="week-ring" id="weekRing"><b id="weekProgress">0%</b></div><div class="week-summary" id="weekSummary">每次真实浇水都会进入本周报告。</div></div><div class="week-bars"><div class="week-line"><span>练习时间</span><i id="weekMinuteBar"></i><b id="weekMinutes">0分</b></div><div class="week-line"><span>复习次数</span><i id="weekReviewBar"></i><b id="weekReviews">0次</b></div></div></article><aside class="card page-panel timeline"><div class="page-head"><div><span class="kicker2">HISTORY</span><h2>成长足迹</h2></div></div><div id="timelineList"></div></aside></div><details class="growth-details"><summary>查看徽章、奖励与统计</summary><div class="growth-extras"><div class="resources-row"><span class="growth-profile"><span id="level">LV.8</span><span id="rank">果实收集者</span><span class="xp"><i id="xpBar"></i></span><span id="xpLabel">640 / 1000 XP</span></span><span class="resource"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
   <path d="M12 2v2" />
   <path d="M12 20v2" />
   <path d="m4.93 4.93 1.41 1.41" />
@@ -225,6 +231,10 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
     <button type="submit">创建角色</button>
   </form>
 </dialog>
+<dialog id="growthWorkspaceDialog" class="journey-dialog growth-dialog" aria-labelledby="growthDialogTitle">
+  <form method="dialog"><button type="submit" aria-label="关闭成长活动">×</button></form>
+  <div class="growth-content"></div>
+</dialog>
 <script src="runtime-config.js"></script>
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
@@ -234,7 +244,8 @@ import {mountRoadmap} from './roadmap.mjs?v=27';
 import {renderVisualState} from './visual-design.mjs?v=27';
 import {initTheme,applyTheme} from './themes.mjs?v=27';
 import {mountRealm} from './realm.mjs?v=28';
-import {dateKey, localPlan, mountJourney, recordId} from './journey.mjs?v=28';
+import {dateKey, localPlan, mountJourney, recordId} from './journey.mjs?v=29';
+import {mountGrowthWorkspace} from './growth-workspace.mjs?v=29';
 (()=>{
 'use strict';
 const $=(id)=>document.getElementById(id); const $$=(sel)=>[...document.querySelectorAll(sel)];
@@ -283,7 +294,14 @@ function save(){
   storage.setItem(STORE,json);lastSavedJson=json;storage.setItem(DEVICE_CHILD_KEY,state.current);
   if(!sameContent(before,state)){storage.setItem(CLOUD_DIRTY_KEY,'1');scheduleCloudSync()}
 }
-function child(){return state.children[state.current]}
+function child(){
+  const profile=state.children[state.current];
+  if(profile&&!profile.age){
+    if(state.current==='hu')profile.age=9;
+    if(state.current==='anan')profile.age=6;
+  }
+  return profile;
+}
 function allSkills(c=child()){return c.trees.flatMap((t,ti)=>t.skills.map((s,si)=>({...s,tree:t,ti,si})))}
 function rankFor(r){if(r>=8)return{key:'gold',label:'金果实',next:0,min:8,max:8};if(r>=4)return{key:'silver',label:'银果实',next:8-r,min:4,max:8};if(r>=2)return{key:'bronze',label:'铜果实',next:4-r,min:2,max:4};return{key:'seed',label:'新果实',next:2-r,min:0,max:2}}
 function fmtMinutes(m){m=Number(m)||0;return m<60?m+'分':Math.floor(m/60)+'时'+String(m%60).padStart(2,'0')+'分'}
@@ -294,7 +312,7 @@ function treeHtml(t,ti,full=false){const pos=['f1','f2','f3','f4'];const reviews
 function render(){const c=child(),tot=totals(c);$('avatar').childNodes[0].nodeValue=c.avatar;$('heroName').textContent=c.name+'的成长森林';$('level').textContent='LV.'+c.level;$('rank').textContent=c.rank;$('xpLabel').textContent=c.xp+' / 1000 XP';$('xpBar').style.width=Math.min(100,c.xp/10)+'%';$('coins').textContent=c.coins;$('gems').textContent=c.gems;$('treeCount').textContent=c.trees.length;$('height').textContent=tot.height+' cm';$('skillCount').textContent=tot.skills;$('reviews').textContent=tot.reviews+' 次';$('minutes').textContent=fmtMinutes(tot.minutes);$('subtitle').textContent='已经种下 '+tot.skills+' 项可以练习的小本领。';
  renderProfileChoices();
  $('forestWorld').innerHTML=c.trees.map((t,i)=>treeHtml(t,i,true)).join('');
- renderReview();renderAtlas();bindDynamic();renderVisualState(c,skillLibrary);applyTheme();if(!currentUser?.emailVerified)loadDailyTasks();else journey.render();save();}
+ renderReview();renderAtlas();bindDynamic();renderVisualState(c,skillLibrary);applyTheme();growth.render();if(!currentUser?.emailVerified)loadDailyTasks();else journey.render();save();}
 function bindDynamic(){$$('[data-skill]').forEach(b=>b.onclick=()=>{const [ti,si]=b.dataset.skill.split(':').map(Number);openSkill(ti,si)});$$('[data-add-to-tree]').forEach(b=>b.onclick=()=>openEditor('skill',Number(b.dataset.addToTree)))}
 function renderReview(){const items=allSkills().sort((a,b)=>daysSince(b.last)-daysSince(a.last));const due=items.filter(s=>daysSince(s.last)>=3);$('dueCount').textContent=due.length+' 项待复习';$('reviewList').innerHTML=(due.length?due:items.slice(0,3)).map(s=>`<div class="review-item"><div class="review-fruit ${s.type==='ai'?'ai':''}">${e(s.name.slice(0,4))}</div><div><h3>${e(s.name)}</h3><p>${e(s.tree.name)} · ${s.last?daysSince(s.last)+' 天未练':'首次练习'} · ${rankFor(s.reviews).label}</p></div><button class="action primary" data-review-id="${e(s.id)}">浇水 10 分钟</button></div>`).join('')||'<p style="color:var(--muted)">还没有技能果实。</p>';$$('[data-review-id]').forEach(b=>b.onclick=()=>waterById(b.dataset.reviewId));const history=(child().reviewsHistory||[]).slice().reverse().slice(0,8);$('timelineList').innerHTML=history.length?history.map(h=>`<div class="timeline-entry"><b>💧 ${e(h.skill)} +${h.minutes} 分钟</b><small>${new Date(h.at).toLocaleString('zh-CN',{hour12:false})}</small></div>`).join(''):'<div class="timeline-entry"><b>还没有新的成长足迹</b><small>下一次浇水会记录在这里</small></div>'}
 function renderAtlas(){const items=allSkills();$('atlasCount').textContent=items.length+' 个技能';$('atlasGrid').innerHTML=items.map(s=>`<button class="atlas-item" data-atlas-id="${e(s.id)}"><div class="atlas-orb ${s.type==='ai'?'ai':''}">${e(s.name.slice(0,5))}</div><div><h3>${e(s.name)}</h3><p>${e(s.tree.name)} · ${s.reviews} 次浇水 · ${fmtMinutes(s.minutes)}</p><span class="mini-rank">${rankFor(s.reviews).label}</span></div></button>`).join('');$$('[data-atlas-id]').forEach(b=>b.onclick=()=>{const s=allSkills().find(x=>x.id===b.dataset.atlasId);if(s)openSkill(s.ti,s.si)})}
@@ -640,11 +658,23 @@ $('profileForm').onsubmit=event=>{
   selectChild(id);
 };
 const realm=mountRealm($('realm'));
+const familyContext=()=>String(currentUser?.uid||'local')+':'+state.current;
+const growth=mountGrowthWorkspace({getChild:child,getContext:familyContext,today:localDateKey,onChange:render,notify:toast});
 const journey=mountJourney({
-  getChild:child,getContext:()=>String(currentUser?.uid||'local')+':'+state.current,getLibrary:()=>skillLibrary,
+  getChild:child,getContext:familyContext,getLibrary:()=>skillLibrary,growth,
   onSave:()=>{render();loadDailyTasks()},onSkill:id=>roadmap.open(id),onProject:id=>roadmap.openProject(id),realm
 });
 roadmap.load().then(data=>{skillLibrary=data;renderVisualState(child(),data);journey.render(dailyTasks)}).catch(()=>{});
+let displayedGrowthDate=localDateKey();
+function refreshToday(){
+  const newDate=localDateKey();
+  if(newDate===displayedGrowthDate)return;
+  displayedGrowthDate=newDate;
+  render();
+  if(currentUser?.emailVerified)loadDailyTasks();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshToday()});
+setInterval(refreshToday,60_000);
 applyingCloud=true;render();applyingCloud=false;renderWeeklyReport(localWeeklyFallback());initTheme();detectPlatform();setupPWA();setEventQueue(eventQueue());updateAccountUI();setupSyncLifecycle();initAuth();
 })();
 </script>

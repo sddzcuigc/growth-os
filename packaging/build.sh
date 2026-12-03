@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=28.0.0
+version=29.0.0
 out="$PWD/release"
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT

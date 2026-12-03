@@ -40,7 +40,7 @@ export function projectProgress(child, project) {
   return {practiced, result:attempted.some(a => Date.parse(a.at) >= start)};
 }
 
-export function mountJourney({getChild,getContext,getLibrary,onSave,onSkill,onProject,realm}) {
+export function mountJourney({getChild,getContext,getLibrary,onSave,onSkill,onProject,realm,growth}) {
   const dialog = document.getElementById('journeyDialog');
   const goalButton = document.getElementById('configureGoal');
   const mainButton = document.getElementById('journeyNext');
@@ -77,19 +77,28 @@ export function mountJourney({getChild,getContext,getLibrary,onSave,onSkill,onPr
     onSave();
     render();
   });
-  goalButton.onclick = choose;
+  goalButton.onclick = () => {
+    if(growth)document.querySelector('[data-growth-plan]').click();
+    else choose();
+  };
   mainButton.onclick = () => next();
+  document.getElementById('legacyGoalPicker')?.addEventListener('click',choose);
   function render(tasks = undefined) {
     const child = getChild();
     if (!child) return;
     const goal = child.journeyGoal;
     const project = projectFor(goal?.projectId);
-    goalButton.disabled = !getLibrary();
-    goalButton.hidden = !project;
+    const curriculum = growth?.hero();
+    goalButton.disabled = !growth && !getLibrary();
+    goalButton.hidden = !(curriculum||project);
     let stage = 0, title = '今天，迈出一步。', meta = '先挑一件你想做成的事。', button = '选一个目标';
-    next = choose;
-    mainButton.disabled = !getLibrary();
-    if (project) {
+    next = growth?.choose || choose;
+    mainButton.disabled = !growth && !getLibrary();
+    if (curriculum) {
+      ({title,meta,stage,button,next}=curriculum);
+      goalButton.textContent='看四周计划';
+    } else if (project) {
+      goalButton.textContent='新成长计划';
       const {practiced,result} = projectProgress(child,project);
       title = project.title;
       meta = `目标日期 ${String(goal.due || '').slice(5)} · ${project.deliverable}`;
@@ -106,7 +115,7 @@ export function mountJourney({getChild,getContext,getLibrary,onSave,onSkill,onPr
         button = '查看成果与复盘';
         next = () => onProject(project.id);
       }
-    }
+    } else if(growth)button='选一个成长方向';
     document.getElementById('heroHeading').textContent = title;
     copy.textContent = meta;
     mainButton.textContent = button;

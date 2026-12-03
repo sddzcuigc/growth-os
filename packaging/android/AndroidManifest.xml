@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.growthos.forest"
-    android:versionCode="28" android:versionName="28.0.0">
+    android:versionCode="29" android:versionName="29.0.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <application android:label="成长森林" android:icon="@drawable/forest_icon" android:allowBackup="false"
         android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar"

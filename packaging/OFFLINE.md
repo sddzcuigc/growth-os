@@ -1,4 +1,4 @@
-# 成长 OS · 森林篇 V28
+# 成长 OS · 森林篇 V29
 
 桌面和 APK 版本可以在断网时首次启动。首次运行无需安装 Node.js、Go 或访问 CDN。内置技能库、项目、练习、复盘和 Three.js 都在包内。
 
@@ -17,4 +17,4 @@
 
 桌面及 HTML5 构建需要 Go 1.25。DMG 在安装 Xcode Command Line Tools 的 macOS 上构建。APK 使用 JDK 17、Android SDK Platform 35、Build Tools 35，配置 `JAVA_HOME`、`ANDROID_JAR`、`ANDROID_BUILD_TOOLS` 后运行 `bash packaging/build.sh android`。签名密钥保存在本地构建目录，不包含在交付包。
 
-输入是 `forest/`。目标和项目记录复用原来的角色数据与备份结构。3D 进度读取实际练习和项目记录。离线候选由本机技能库产生。
+输入是 `forest/`。成长课程路径、每日活动和复盘记录复用原来的角色数据与备份结构。新角色可直接选一条四周路线；老角色可以继续原项目，也可打开「成长计划」选新路线。活动、候选和记录流程在本地执行。
