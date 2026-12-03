@@ -90,6 +90,7 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
 </style>
 <link rel="stylesheet" href="forest-design.css?v=27">
 <link rel="stylesheet" href="themes.css?v=27">
+<link rel="stylesheet" href="realm.css?v=28">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cui-growth-theme")==="blocks"?"blocks":"forest"}catch{}</script>
 </head>
 <body data-view="home"><div id="fileHelp" class="file-help" hidden><h1>打开完整的成长森林</h1><p>请双击同一文件夹里的「启动成长森林.cmd」。技能、浇水、备份和家长工具都在完整应用中。</p><a href="http://127.0.0.1:8787/">已经启动，进入完整应用</a><p>技能树总览是一份只读课程资料，不能记录练习。</p></div><script>if(location.protocol==='file:'){document.documentElement.classList.add('file-mode');document.getElementById('fileHelp').hidden=false}</script>
@@ -125,12 +126,23 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
   <path d="M7 16v6" />
   <path d="M13 19v3" />
   <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /></svg>项目</button><button data-view="growth"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>成长</button><span class="sp"></span><span class="platform-chip" id="platformChip">Web</span><span class="top-account" id="topAccount">本机模式</span></nav><div class="profile-toolbar"><div class="identity"><div class="avatar" id="avatar">护<i>✓</i></div><div><h1 id="heroName">崔护的成长森林</h1><div class="subtitle" id="subtitle">从一个小本领开始。</div></div></div><div class="children"><button class="child on" data-child="hu"><span class="mini">护</span><span><b>崔护</b><small>9 岁</small></span></button><button class="child" data-child="anan"><span class="mini">安</span><span><b>崔长安</b><small>6 岁</small></span></button></div></div><section class="view on" id="view-home"><section class="hero-banner" aria-labelledby="heroHeading"><img class="hero-art" src="assets/forest-hero-v24.webp" alt="晨光中的森林与结着小果实的大树，一条小径通向远处" width="1672" height="941" fetchpriority="high"><div class="hero-copy"><span class="eyebrow-line"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
-  <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg>小技能，真实练，大项目里试一试</span><h2 id="heroHeading">今天，<em>学会一件小事。</em></h2><p>选一个具体动作，照着步骤练。<br>再把它用进生活，看看自己能做到哪里。</p><div class="hero-actions"><button class="primary" data-open-roadmap><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
-  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>选个小技能<svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" /></svg></button><button data-view="projects">做个真实项目</button></div></div><span class="hero-note"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
-  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
-  <path d="M5 21h14" /></svg>每次动手，都是一次生长</span></section><div class="home-workspace"><article class="card pad adventure">
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>成长</button><span class="sp"></span><span class="platform-chip" id="platformChip">Web</span><span class="top-account" id="topAccount">本机模式</span></nav><div class="profile-toolbar"><div class="identity"><div class="avatar" id="avatar">护<i>✓</i></div><div><h1 id="heroName">崔护的成长森林</h1><div class="subtitle" id="subtitle">从一个小本领开始。</div></div></div><div class="children" id="profileChoices"></div></div><section class="view on" id="view-home"><section class="hero-banner realm-banner" aria-labelledby="heroHeading">
+  <div id="realm" class="realm-scene">
+    <img class="hero-art" src="assets/forest-hero-v24.webp" alt="" width="1672" height="941" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" class="realm-rotate" title="旋转森林" aria-label="旋转森林"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 2 7.7M3 4v6h6"/></svg></button>
+  </div>
+  <div class="hero-copy">
+    <span class="realm-label">成长 OS <span> / </span> 森林篇</span>
+    <h2 id="heroHeading">今天，迈出一步。</h2>
+    <p id="journeyCopy">先挑一件你想做成的事。</p>
+    <div class="hero-actions"><button class="primary" type="button" id="journeyNext">选一个目标</button><button type="button" id="configureGoal" hidden>换个目标</button></div>
+  </div>
+</section>
+<ol id="journeySteps" class="journey-steps" aria-label="成长路线">
+  <li><i></i>选目标</li><li><i></i>练本领</li><li><i></i>做项目</li><li><i></i>看成果</li>
+</ol>
+<div class="home-workspace"><article class="card pad adventure">
         <div class="head"><div><h2>动手练一练</h2><p>从已有技能里选一项，练过再记录。</p></div><button class="text-button" data-view="review">复习清单</button><span class="pill" id="dailyTaskProgress">正在计算</span></div>
         <div class="adventure-path" id="dailyTaskList"><div class="mission"><div class="mission-icon"></div><div><b>正在生成今日成长任务</b><p>根据已有技能安排练习。</p></div><div class="check">…</div></div></div>
         <div class="task-engine-note" id="taskEngineNote">练过再记录。能不能独立完成，放到真实项目里试一试。</div>
@@ -196,6 +208,23 @@ html,body{max-width:100%;overflow-x:clip}.app,.view,.home,.panel,.mission>div,.r
 <dialog class="edit-dialog" id="editDialog"><form method="dialog" class="edit-card" id="editForm"><div class="edit-head"><div><span class="kicker2">GROWTH EDITOR</span><h2 id="editTitle">添加技能果实</h2></div><button value="cancel" class="xbtn" aria-label="关闭">×</button></div><input type="hidden" id="editMode"><div class="form-grid"><label>孩子<select id="formChild"><option value="hu">崔护</option><option value="anan">崔长安</option></select></label><label id="treeSelectWrap">成长树<select id="formTree"></select></label><label class="full">名称<input id="formName" maxlength="30" required></label><label class="full" id="storyWrap">成长故事<textarea id="formStory" maxlength="160" placeholder="今天具体做成了什么？"></textarea></label><label id="typeWrap">技能颜色<select id="formType"><option value="human">蓝色 · 现实技能</option><option value="ai">红色 · AI 对照技能</option></select></label><label id="difficultyWrap">复习难度<select id="formDifficulty"><option value="1">1 星 · 很容易</option><option value="2">2 星 · 容易</option><option value="3" selected>3 星 · 一般</option><option value="4">4 星 · 较难</option><option value="5">5 星 · 需要高频复习</option></select></label><label id="themeWrap">树种<select id="formTheme"><option value="oak">成长主树</option><option value="sakura">樱花树</option><option value="orange">橙树</option><option value="bean">项目豆芽树</option><option value="willow">柳树</option><option value="ginkgo">银杏树</option><option value="pine">松树</option></select></label></div><div class="edit-actions"><button value="cancel" class="action">取消</button><button type="button" class="action primary" id="saveEdit">保存</button></div></form></dialog>
 <div class="toast-v16" id="toastV16"></div>
 
+<dialog id="journeyDialog" class="journey-dialog">
+  <form method="dialog"><button type="submit" aria-label="关闭目标选择">×</button></form>
+  <h2>这几周，你想试哪一类事？</h2>
+  <div class="journey-options"></div>
+  <footer><button type="button" data-goal-back hidden>返回</button>
+    <label>目标用时 <select><option value="2">2 周</option><option value="4" selected>4 周</option><option value="6">6 周</option></select></label>
+  </footer>
+</dialog>
+<dialog id="profileDialog" class="journey-dialog">
+  <form id="profileForm">
+    <h2>新建成长角色</h2>
+    <label>昵称 <input name="name" maxlength="18" required></label>
+    <label>年龄 <input name="age" type="number" min="4" max="120" required></label>
+    <button type="button" id="cancelProfile">取消</button>
+    <button type="submit">创建角色</button>
+  </form>
+</dialog>
 <script src="runtime-config.js"></script>
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
@@ -204,6 +233,8 @@ import {contentOf,mergeSnapshots,removeAcknowledged} from './sync-core.mjs';
 import {mountRoadmap} from './roadmap.mjs?v=27';
 import {renderVisualState} from './visual-design.mjs?v=27';
 import {initTheme,applyTheme} from './themes.mjs?v=27';
+import {mountRealm} from './realm.mjs?v=28';
+import {dateKey, localPlan, mountJourney, recordId} from './journey.mjs?v=28';
 (()=>{
 'use strict';
 const $=(id)=>document.getElementById(id); const $$=(sel)=>[...document.querySelectorAll(sel)];
@@ -261,16 +292,22 @@ function e(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 function totals(c=child()){const skills=allSkills(c);return{skills:skills.length,reviews:skills.reduce((n,s)=>n+s.reviews,0),minutes:skills.reduce((n,s)=>n+s.minutes,0),height:c.trees.reduce((n,t)=>n+t.height,0)}}
 function treeHtml(t,ti,full=false){const pos=['f1','f2','f3','f4'];const reviews=t.skills.reduce((n,s)=>n+s.reviews,0), mins=t.skills.reduce((n,s)=>n+s.minutes,0);return `<article class="zone ${e(t.theme)}"><div class="zone-head"><div><h3>${e(t.name)}</h3><small>${e(t.meta)}</small></div><span class="height">${t.height}cm</span></div><div class="tree-stage" data-tree-stage="${ti}"><img src="${ASSETS[t.theme]||ASSETS.oak}" alt="${e(t.name)}" data-tree-theme="${e(t.theme)}">${t.skills.slice(0,4).map((sk,si)=>{const r=rankFor(sk.reviews);return `<button class="fruit ${sk.type==='human'?'human':''} ${pos[si%4]} ${r.key}" data-skill="${ti}:${si}" aria-label="${e(sk.name)}，${r.label}">${e(sk.name)}</button>`}).join('')}</div><div class="zone-foot"><div class="zstat"><b>${t.skills.length}</b><span>果实</span></div><div class="zstat"><b>${reviews}</b><span>浇水</span></div><div class="zstat"><b>${fmtMinutes(mins)}</b><span>练习</span></div></div><details class="tree-skills"><summary>全部技能（${t.skills.length}）</summary><div>${t.skills.map((sk,si)=>`<button type="button" data-skill="${ti}:${si}"><span>${e(sk.name)}</span><small>${rankFor(sk.reviews).label} · ${Number(sk.reviews)||0} 次</small></button>`).join('')||'<p>还没有果实，先添加一个小技能。</p>'}</div></details>${full?`<button class="open-zone" style="opacity:1;transform:none" data-add-to-tree="${ti}">＋ 添加果实</button>`:''}</article>`}
 function render(){const c=child(),tot=totals(c);$('avatar').childNodes[0].nodeValue=c.avatar;$('heroName').textContent=c.name+'的成长森林';$('level').textContent='LV.'+c.level;$('rank').textContent=c.rank;$('xpLabel').textContent=c.xp+' / 1000 XP';$('xpBar').style.width=Math.min(100,c.xp/10)+'%';$('coins').textContent=c.coins;$('gems').textContent=c.gems;$('treeCount').textContent=c.trees.length;$('height').textContent=tot.height+' cm';$('skillCount').textContent=tot.skills;$('reviews').textContent=tot.reviews+' 次';$('minutes').textContent=fmtMinutes(tot.minutes);$('subtitle').textContent='已经种下 '+tot.skills+' 项可以练习的小本领。';
- $$('[data-child]').forEach(b=>b.classList.toggle('on',b.dataset.child===state.current));
+ renderProfileChoices();
  $('forestWorld').innerHTML=c.trees.map((t,i)=>treeHtml(t,i,true)).join('');
- renderReview();renderAtlas();bindDynamic();renderVisualState(c,skillLibrary);applyTheme();if(!currentUser?.emailVerified)loadDailyTasks();save();}
+ renderReview();renderAtlas();bindDynamic();renderVisualState(c,skillLibrary);applyTheme();if(!currentUser?.emailVerified)loadDailyTasks();else journey.render();save();}
 function bindDynamic(){$$('[data-skill]').forEach(b=>b.onclick=()=>{const [ti,si]=b.dataset.skill.split(':').map(Number);openSkill(ti,si)});$$('[data-add-to-tree]').forEach(b=>b.onclick=()=>openEditor('skill',Number(b.dataset.addToTree)))}
 function renderReview(){const items=allSkills().sort((a,b)=>daysSince(b.last)-daysSince(a.last));const due=items.filter(s=>daysSince(s.last)>=3);$('dueCount').textContent=due.length+' 项待复习';$('reviewList').innerHTML=(due.length?due:items.slice(0,3)).map(s=>`<div class="review-item"><div class="review-fruit ${s.type==='ai'?'ai':''}">${e(s.name.slice(0,4))}</div><div><h3>${e(s.name)}</h3><p>${e(s.tree.name)} · ${s.last?daysSince(s.last)+' 天未练':'首次练习'} · ${rankFor(s.reviews).label}</p></div><button class="action primary" data-review-id="${e(s.id)}">浇水 10 分钟</button></div>`).join('')||'<p style="color:var(--muted)">还没有技能果实。</p>';$$('[data-review-id]').forEach(b=>b.onclick=()=>waterById(b.dataset.reviewId));const history=(child().reviewsHistory||[]).slice().reverse().slice(0,8);$('timelineList').innerHTML=history.length?history.map(h=>`<div class="timeline-entry"><b>💧 ${e(h.skill)} +${h.minutes} 分钟</b><small>${new Date(h.at).toLocaleString('zh-CN',{hour12:false})}</small></div>`).join(''):'<div class="timeline-entry"><b>还没有新的成长足迹</b><small>下一次浇水会记录在这里</small></div>'}
 function renderAtlas(){const items=allSkills();$('atlasCount').textContent=items.length+' 个技能';$('atlasGrid').innerHTML=items.map(s=>`<button class="atlas-item" data-atlas-id="${e(s.id)}"><div class="atlas-orb ${s.type==='ai'?'ai':''}">${e(s.name.slice(0,5))}</div><div><h3>${e(s.name)}</h3><p>${e(s.tree.name)} · ${s.reviews} 次浇水 · ${fmtMinutes(s.minutes)}</p><span class="mini-rank">${rankFor(s.reviews).label}</span></div></button>`).join('');$$('[data-atlas-id]').forEach(b=>b.onclick=()=>{const s=allSkills().find(x=>x.id===b.dataset.atlasId);if(s)openSkill(s.ti,s.si)})}
 function openSkill(ti,si){const t=child().trees[ti],sk=t.skills[si],r=rankFor(sk.reviews);selected={ti,si};$('skillGuide').hidden=!sk.libraryId;$('skillGuide').onclick=()=>{closeSkill();roadmap.open(sk.libraryId)};$('skillTitle').textContent=sk.name;$('skillMeta').textContent=t.name+' · '+(sk.type==='human'?'蓝色现实技能':'红色 AI 对照技能');$('skillOrbBig').textContent=sk.name;$('skillOrbBig').style.background=sk.type==='human'?'radial-gradient(circle at 30% 20%,#bcd2ff,#4179cf)':'radial-gradient(circle at 30% 20%,#ffaaaa,#d94747)';$('masteryLabel').textContent=r.label;$('masteryLabel').className='mastery-label '+r.key;$('skillReview').textContent=sk.reviews;$('skillMinutes').textContent=sk.minutes;$('skillNext').textContent=r.next||'MAX';$('masteryBar').style.width=(r.max===r.min?100:Math.max(10,Math.min(100,(sk.reviews-r.min)/(r.max-r.min)*100)))+'%';$('skillStory').textContent=sk.story||'每次复习不是重复，而是在让这项能力变得更自然。';$('skillSheet').classList.add('open');$('skillSheet').setAttribute('aria-hidden','false');if(!$('skillSheet').open)$('skillSheet').showModal()}
-function closeSkill(){ if($('skillSheet').open)$('skillSheet').close();$('skillSheet').classList.remove('open'); $('skillSheet').setAttribute('aria-hidden','true')}
+function closeSkill(){
+  if($('skillSheet').open)$('skillSheet').close();
+  $('skillSheet').classList.remove('open');
+  $('skillSheet').setAttribute('aria-hidden','true');
+  $('waterSkill').onclick=()=>waterSelected();
+  $('waterSkill').textContent='记录练习 10 分钟';
+}
 function waterById(id){const s=allSkills().find(x=>x.id===id);if(!s)return;selected={ti:s.ti,si:s.si};waterSelected()}
-async function waterSelected(){if(!selected)return;const c=child(),t=c.trees[selected.ti],sk=t.skills[selected.si],source=document.querySelector(`[data-skill="${selected.ti}:${selected.si}"]`),stage=document.querySelector(`[data-tree-stage="${selected.ti}"]`);closeSkill();stage?.classList.add('watering');const ripple=document.createElement('i');ripple.className='water-ripple';stage?.appendChild(ripple);setTimeout(()=>{stage?.classList.remove('watering');ripple.remove()},1000);if(currentUser?.emailVerified){queuePracticeSubmission({clientEventId:eventId(),childKey:state.current,treeId:t.id,skillId:sk.id,skillName:sk.name,minutes:10,note:'技能复习，等待确认'});toast(navigator.onLine?'复习已保存，正在提交确认':'复习已保存在本机，联网后自动提交');await flushEventQueue();schedulePoll(150);return}const before=rankFor(sk.reviews),occurredAt=new Date().toISOString();sk.reviews++;sk.minutes+=10;sk.last=occurredAt;t.height+=2;c.height+=2;c.xp=Math.min(1000,c.xp+35);c.coins+=5;c.reviewsHistory=c.reviewsHistory||[];c.reviewsHistory.push({skill:sk.name,minutes:10,at:occurredAt});queueReviewEvent(state.current,t,sk,10,occurredAt);setTimeout(loadWeeklyReport,900);combo=Math.min(9,combo+1);$('comboValue').textContent='×'+combo;$('comboChip').classList.remove('pulse');void $('comboChip').offsetWidth;$('comboChip').classList.add('pulse');flyXP(source||stage,35);const after=rankFor(sk.reviews);setTimeout(()=>{render();toast(before.key!==after.key?`🎉 ${sk.name} 升级为「${after.label}」！`:'💧 浇水完成 · +35 XP · +5 🪙')},560)}
+async function waterSelected(){if(!selected)return;const c=child(),t=c.trees[selected.ti],sk=t.skills[selected.si],source=document.querySelector(`[data-skill="${selected.ti}:${selected.si}"]`),stage=document.querySelector(`[data-tree-stage="${selected.ti}"]`);closeSkill();stage?.classList.add('watering');const ripple=document.createElement('i');ripple.className='water-ripple';stage?.appendChild(ripple);setTimeout(()=>{stage?.classList.remove('watering');ripple.remove()},1000);if(currentUser?.emailVerified){queuePracticeSubmission({clientEventId:eventId(),childKey:state.current,treeId:t.id,skillId:sk.id,skillName:sk.name,minutes:10,note:'技能复习，等待确认'});toast(navigator.onLine?'复习已保存，正在提交确认':'复习已保存在本机，联网后自动提交');await flushEventQueue();schedulePoll(150);return}const before=rankFor(sk.reviews),occurredAt=new Date().toISOString();sk.reviews++;sk.minutes+=10;sk.last=occurredAt;t.height+=2;c.height+=2;c.xp=(Number(c.xp)||0)+35;if(c.xp>=1000){c.level=(Number(c.level)||1)+Math.floor(c.xp/1000);c.xp%=1000;}c.coins+=5;c.reviewsHistory=c.reviewsHistory||[];c.reviewsHistory.push({skill:sk.name,minutes:10,at:occurredAt});queueReviewEvent(state.current,t,sk,10,occurredAt);setTimeout(loadWeeklyReport,900);combo=Math.min(9,combo+1);$('comboValue').textContent='×'+combo;$('comboChip').classList.remove('pulse');void $('comboChip').offsetWidth;$('comboChip').classList.add('pulse');flyXP(source||stage,35);const after=rankFor(sk.reviews);render();toast(before.key!==after.key?`🎉 ${sk.name} 升级为「${after.label}」！`:'💧 浇水完成 · +35 XP · +5 🪙')}
 function flyXP(from,amount){if(!from)return;const a=from.getBoundingClientRect(),b=$('xpBar').getBoundingClientRect(),el=document.createElement('div');el.className='xp-fly';el.textContent='+'+amount+' XP';el.style.left=(a.left+a.width/2)+'px';el.style.top=(a.top+a.height/2)+'px';el.style.setProperty('--tx',(b.left+b.width*.75)+'px');el.style.setProperty('--ty',(b.top+b.height/2)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),1250)}
 function toast(msg){$('toastV16').textContent=msg;$('toastV16').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toastV16').classList.remove('show'),1900)}
 function switchView(v){document.body.dataset.view=v;activeView=v;const parentView={review:'home',atlas:'forest'}[v]||v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));$$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v||b.dataset.view===parentView));if(v==='review')renderReview();if(v==='atlas')renderAtlas();if(v==='parent'||v==='growth'){loadFamilyConsole();loadWeeklyReport()}window.scrollTo({top:0,behavior:'smooth'})}
@@ -297,6 +334,7 @@ function updateAccountUI(text='',kind=''){
 }
 function friendlyAuth(error){const m={'auth/invalid-credential':'邮箱或密码不正确','auth/email-already-in-use':'这个邮箱已经注册，请直接登录','auth/weak-password':'密码至少 6 位','auth/invalid-email':'邮箱格式不正确','auth/too-many-requests':'尝试过多，请稍后再试','auth/popup-closed-by-user':'已取消 Google 登录','auth/unauthorized-domain':'当前域名还没有加入 Firebase 授权域名','auth/operation-not-allowed':'Firebase 尚未启用这种登录方式','auth/configuration-not-found':'Firebase Authentication 尚未初始化','auth/network-request-failed':'登录网络连接失败'};return m[error?.code]||error?.message||'操作失败'}
 function initAuth(){
+  if(RUNTIME.offline){hideAuth();$('openLogin').disabled=true;$('accountProvider').textContent='离线版 · 通过 JSON 备份迁移进度';return}
   if(DEV_LOCAL){const uid=new URLSearchParams(location.search).get('devUser')||'sync-parent';currentUser={uid,email:uid+'@example.com',emailVerified:true,provider:'dev',getIdToken:async()=>''};hideAuth();bootstrapCloud();return}
   try{
     if(!window.firebase)throw new Error('登录组件未加载，请检查网络后重试');
@@ -337,7 +375,7 @@ function migrateCloud(remote){
 }
 function ensureRequiredSkill(v){const a=v.children?.anan||Object.values(v.children||{}).find(c=>c.name==='崔长安');if(!a)return;let t=a.trees?.find(x=>x.id==='anan-life'||x.name==='生活技能树');if(!t){t={id:'anan-life',name:'生活技能树',meta:'生活自理',theme:'oak',height:120,skills:[]};a.trees.push(t)}if(!a.trees.some(x=>x.skills?.some(sk=>sk.id==='anan-bag'||sk.name==='系塑料袋')))t.skills.push({id:'anan-bag',name:'系塑料袋',type:'human',reviews:0,minutes:10,last:new Date().toISOString(),story:'会把塑料袋口拧紧，再自己打结把袋子系牢。'})}
 function sameContent(a,b){return JSON.stringify(contentOf(a))===JSON.stringify(contentOf(b))}
-function eventId(){return 'practice-'+crypto.randomUUID()}
+function eventId(){return 'practice-'+recordId()}
 function cacheAccount(uid){if(!uid)return;storage.setItem('cui-v23-account:'+uid,JSON.stringify({state,base:cloudBase,version:cloudVersion,dirty:storage.getItem(CLOUD_DIRTY_KEY)==='1',queue:eventQueue(),conflict:conflictInfo}))}
 function selectAccount(user){
   if(activeUid!==user.uid){const previous=activeUid;if(previous)cacheAccount(previous);let cached=null;try{cached=JSON.parse(storage.getItem('cui-v23-account:'+user.uid)||'null')}catch{}
@@ -361,7 +399,12 @@ function renderConflict(){
   $('exportSyncConflict').onclick=()=>downloadJSON(conflictInfo,'成长森林-同步冲突备份.json');
   $('useRemoteSafely').onclick=()=>pullCloud(true);
 }
-function downloadJSON(value,name){const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadJSON(value,name){
+  const json=JSON.stringify(value,null,2);
+  if(window.ForestNativeBackup){window.ForestNativeBackup.save(name,json);return}
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function applyCloud(data){
   if(!data?.state||!currentUser||currentUser.uid!==activeUid)return false;
   const remote=migrateCloud(data.state),dirty=storage.getItem(CLOUD_DIRTY_KEY)==='1';let value=remote;
@@ -406,14 +449,76 @@ function setupSyncLifecycle(){
   });
 }
 
-function localDateKey(){const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
-function localTaskFallback(){const c=child(),age=Number(c.age)||8,minutes=age<=7?8:age<=10?10:12,interval={1:30,2:21,3:14,4:7,5:3};return allSkills().map(s=>{const d=Number(s.difficulty)||3,gap=daysSince(s.last),score=Math.round((gap/interval[d])*100+(8-Math.min(8,s.reviews))*6+d*3);return{id:'local-'+s.id,skillId:s.id,skillName:s.name,treeName:s.tree.name,difficulty:d,minutes,rewardXP:25+d*5,rewardCoins:3+d,priority:score,reason:`${gap} 天未练 · 难度 ${d} 星`,status:'pending'}}).sort((a,b)=>b.priority-a.priority).slice(0,3)}
-function renderDailyTasks(){if(currentUser?.emailVerified){const queued=new Set(eventQueue().filter(x=>!x.uid||x.uid===currentUser.uid).map(x=>x.body?.taskId));for(const task of dailyTasks)if(queued.has(task.id)&&task.status==='pending')task.status='submitted'}const tasks=dailyTasks||[],done=tasks.filter(t=>t.status==='done').length,submitted=tasks.filter(t=>t.status==='submitted').length;$('dailyTaskProgress').textContent=tasks.length?`${done} / ${tasks.length} 已确认${submitted?` · ${submitted} 待确认`:''}`:'暂无任务';$('dailyTaskList').innerHTML=tasks.length?tasks.map(t=>{const st=t.status||'pending',isDone=st==='done',isSubmitted=st==='submitted';return`<div class="mission ${isDone?'done':isSubmitted?'submitted':''}"><div class="mission-icon">${isDone?'✓':isSubmitted?'⏳':'💧'}</div><div><b>${e(t.skillName)}</b><p>${e(t.treeName||'成长树')} · ${t.minutes} 分钟</p><span class="task-priority">优先级 ${t.priority||'-'} · 难度 ${t.difficulty||3} 星</span>${isSubmitted?'<span class="task-submit-note">已提交，等家长确认</span>':''}</div>${isDone?'<div class="check">✓</div>':isSubmitted?'<span class="pending-chip">待确认</span>':`<button class="task-go" data-daily-task="${e(t.id)}">提交练习</button>`}</div>`}).join(''):'<div class="mission"><div class="mission-icon">🌱</div><div><b>还没有可复习技能</b><p>先在森林里添加一颗技能果实。</p></div><div class="check">·</div></div>';$$('[data-daily-task]').forEach(b=>b.onclick=()=>completeDailyTask(b.dataset.dailyTask));const allDone=tasks.length>0&&done===tasks.length;$('dailyChestText').textContent=dailyRewardClaimed?'今天的宝箱已经领取':allDone?'全部确认！领取 30 阳光币 + 1 宝石':submitted?`${submitted} 项正在等家长确认 · 奖励确认后发放`:`还差 ${Math.max(0,tasks.length-done)} 个任务 · 奖励 30 阳光币 + 1 宝石`;$('dailyChestButton').disabled=!allDone||dailyRewardClaimed;$('dailyChestButton').textContent=dailyRewardClaimed?'已领取':allDone?'领取宝箱':'未解锁'}
+const localDateKey = dateKey;
+function localTaskFallback(){
+  const day=localDateKey(),key='cui-v28-plan:'+state.current;
+  let saved;
+  try {saved=JSON.parse(storage.getItem(key)||'null');} catch {}
+  const preferred=skillLibrary?.projects.find(p=>p.id===child().journeyGoal?.projectId)?.skillIds||[];
+  const tasks=localPlan(allSkills(),saved?.day===day&&saved.ids?.length?saved.ids:null,day,preferred);
+  storage.setItem(key,JSON.stringify({day,ids:tasks.map(t=>t.skillId)}));
+  return tasks;
+}
+function openDailyTask(id){
+  const task=dailyTasks.find(t=>t.id===id&&t.status==='pending');
+  if(!task)return;
+  const skill=allSkills().find(s=>s.id===task.skillId);
+  if(!skill)return toast('这项技能已被移除，请刷新今日计划');
+  openSkill(skill.ti,skill.si);
+  $('waterSkill').textContent='已练习 · 记录 '+task.minutes+' 分钟';
+  $('waterSkill').onclick=async()=>{
+    $('waterSkill').onclick=()=>waterSelected();
+    $('waterSkill').textContent='记录练习 10 分钟';
+    closeSkill();
+    await completeDailyTask(id);
+  };
+}
+function renderDailyTasks(){
+  if(currentUser?.emailVerified){
+    const queued=new Set(eventQueue().filter(x=>!x.uid||x.uid===currentUser.uid).map(x=>x.body?.taskId));
+    for(const task of dailyTasks)if(queued.has(task.id)&&task.status==='pending')task.status='submitted';
+  }
+  const done=dailyTasks.filter(t=>t.status==='done').length;
+  const submitted=dailyTasks.filter(t=>t.status==='submitted').length;
+  $('dailyTaskProgress').textContent=dailyTasks.length?`${done} / ${dailyTasks.length} 完成${submitted?` · ${submitted} 待确认`:''}`:'暂无任务';
+  $('dailyTaskList').innerHTML=dailyTasks.map(t=>{
+    const pending=t.status==='pending';
+    const mark=t.status==='done'?'✓':pending?'↗':'…';
+    const action=pending?`<button class="task-go" data-daily-task="${e(t.id)}">去练习</button>`:`<span class="pending-chip">${t.status==='done'?'已完成':'待确认'}</span>`;
+    return `<div class="mission ${t.status==='done'?'done':''}"><div class="mission-icon">${mark}</div><div><b>${e(t.skillName)}</b><p>${e(t.treeName||'成长树')} · ${Number(t.minutes)||10} 分钟</p></div>${action}</div>`;
+  }).join('')||'<p>还没有练习。可以先从技能库挑一项。</p>';
+  $$('[data-daily-task]').forEach(b=>b.onclick=()=>openDailyTask(b.dataset.dailyTask));
+  const allDone=dailyTasks.length>0&&done===dailyTasks.length;
+  $('dailyChestText').textContent=dailyRewardClaimed?'今天的宝箱已经领取':allDone?'可领取 30 阳光币和 1 宝石':'完成今日练习后解锁';
+  $('dailyChestButton').disabled=!allDone||dailyRewardClaimed;
+  $('dailyChestButton').textContent=dailyRewardClaimed?'已领取':allDone?'领取宝箱':'未解锁';
+  if(allDone&&!dailyRewardClaimed){
+    const reward=document.createElement('button');
+    reward.type='button';reward.className='action daily-reward-call';reward.textContent='领取今日宝箱';
+    reward.onclick=()=>claimDailyReward();
+    $('dailyTaskList').append(reward);
+  }
+  journey.render(dailyTasks);
+}
 async function loadDailyTasks(){
-  if(!currentUser?.emailVerified){dailyTasks=localTaskFallback();dailyRewardClaimed=false;renderDailyTasks();return}
-  const uid=currentUser.uid,who=state.current,key='cui-v23-tasks:'+uid+':'+who+':'+localDateKey();
-  try{const {r,data}=await cloudRequest('GET',undefined,'daily-tasks',{child:who,date:localDateKey()});if(!r.ok)throw new Error(data.error||'练习记录加载失败');if(currentUser?.uid!==uid||state.current!==who)return;dailyTasks=data.tasks||[];dailyRewardClaimed=Boolean(data.rewardClaimed);storage.setItem(key,JSON.stringify(data));renderDailyTasks()}
-  catch{if(currentUser?.uid!==uid)return;try{const cached=JSON.parse(storage.getItem(key)||'null');if(cached){dailyTasks=cached.tasks||[];dailyRewardClaimed=Boolean(cached.rewardClaimed)}}catch{}renderDailyTasks()}
+  const who=state.current,day=localDateKey();
+  if(!currentUser?.emailVerified){
+    dailyTasks=localTaskFallback();dailyRewardClaimed=child().lastDailyChest===day;
+    renderDailyTasks();return;
+  }
+  const uid=currentUser.uid,key='cui-v23-tasks:'+uid+':'+who+':'+day;
+  function show(data){
+    dailyTasks=data?.tasks||[];dailyRewardClaimed=Boolean(data?.rewardClaimed);renderDailyTasks();
+  }
+  let cached;
+  try{cached=JSON.parse(storage.getItem(key)||'null')}catch{}
+  show(cached);
+  try{
+    const {r,data}=await cloudRequest('GET',undefined,'daily-tasks',{child:who,date:day});
+    if(!r.ok)throw new Error('练习记录加载失败');
+    if(currentUser?.uid!==uid||state.current!==who||localDateKey()!==day)return;
+    storage.setItem(key,JSON.stringify(data));show(data);
+  }catch{}
 }
 async function completeDailyTask(id){
   if(!currentUser?.emailVerified){waterById(String(id).replace(/^local-/,''));return}
@@ -424,7 +529,7 @@ async function completeDailyTask(id){
   toast(navigator.onLine?'练习已保存，正在提交确认':'已保存在本机，联网后自动提交确认');
   await flushEventQueue();schedulePoll(150);
 }
-async function claimDailyReward(){if(!currentUser?.emailVerified){if(!$('dailyChestButton').disabled){const c=child();c.coins+=30;c.gems+=1;dailyRewardClaimed=true;render();renderDailyTasks();toast('🎁 +30 阳光币 · +1 宝石')}return}try{const {r,data}=await cloudRequest('POST',{childKey:state.current,date:localDateKey()},'claim-daily-reward');if(!r.ok)throw new Error(data.error||'领取失败');applyCloud(data);dailyRewardClaimed=true;renderDailyTasks();toast('🎁 今日宝箱：+30 阳光币 · +1 宝石')}catch(e){toast(e.message)}}
+async function claimDailyReward(){if(!currentUser?.emailVerified){if(!$('dailyChestButton').disabled){const c=child();c.coins+=30;c.gems+=1;dailyRewardClaimed=true;c.lastDailyChest=localDateKey();render();renderDailyTasks();toast('🎁 +30 阳光币 · +1 宝石')}return}try{const {r,data}=await cloudRequest('POST',{childKey:state.current,date:localDateKey()},'claim-daily-reward');if(!r.ok)throw new Error(data.error||'领取失败');applyCloud(data);dailyRewardClaimed=true;renderDailyTasks();toast('🎁 今日宝箱：+30 阳光币 · +1 宝石')}catch(e){toast(e.message)}}
 
 function weekStartKey(date=new Date()){const d=new Date(date);const day=d.getDay()||7;d.setDate(d.getDate()-day+1);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function localWeeklyFallback(){const c=child(),start=weekStartKey(),from=new Date(start+'T00:00:00'),hist=(c.reviewsHistory||[]).filter(x=>new Date(x.at)>=from),minutes=hist.reduce((n,x)=>n+Number(x.minutes||0),0),reviews=hist.length,goal=state.weeklyGoals?.[state.current]||{goalText:'本周稳定练习，让已经会的技能变得更熟练。',targetMinutes:c.age<=7?40:60,targetReviews:c.age<=7?4:5};return{weekStart:start,weekEnd:'',goal:{...goal,custom:Boolean(state.weeklyGoals?.[state.current])},summary:`本周完成 ${reviews} 次练习，共 ${minutes} 分钟。`,recommendation:'继续优先复习最久没有练习的技能。',metrics:{minutes,reviews,uniqueSkills:new Set(hist.map(x=>x.skill)).size,completedTasks:0,rewardDays:0,minutePct:Math.min(100,Math.round(minutes/goal.targetMinutes*100)||0),reviewPct:Math.min(100,Math.round(reviews/goal.targetReviews*100)||0),progress:Math.round((Math.min(100,minutes/goal.targetMinutes*100)+Math.min(100,reviews/goal.targetReviews*100))/2)||0},topSkills:[]}}
@@ -497,12 +602,49 @@ async function logoutAccount(){
   dailyTasks=[];replaceLocal(clone(seed));storage.removeItem(STORE);lastSavedJson='';renderConflict();showAuth('已退出。重新登录同一账号可继续使用。');updateAccountUI();
 }
 
-function detectPlatform(){const ua=navigator.userAgent;let p='🌐 Web';if(window.__TAURI_INTERNALS__)p=/Android/i.test(ua)?'🤖 Android':/iPhone|iPad/i.test(ua)?'📱 iOS':/Mac/i.test(ua)?'🍎 macOS':/Windows/i.test(ua)?'🪟 Windows':'🐧 Linux';else if(/iPhone|iPad/i.test(ua))p='📱 iOS Web';else if(/Android/i.test(ua))p='🤖 Android Web';$('platformChip').textContent=p;$('installHint').textContent=window.__TAURI_INTERNALS__?'登录同一账号，各终端共用成长记录。':'手机、平板与电脑共用同一网址。可通过浏览器添加到主屏幕或安装应用。'}
-function setupPWA(){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').disabled=false});$('installBtn').onclick=async()=>{if(window.__TAURI_INTERNALS__)return toast('当前已经是桌面或手机应用');if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else toast('请使用浏览器菜单中的“添加到主屏幕/安装应用”')};$('installBtn').disabled=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});window.addEventListener('offline',()=>{const d=document.createElement('div');d.id='offlineBanner';d.className='offline-banner';d.textContent='📴 当前离线，成长记录仍会保存在本机';document.body.appendChild(d)});window.addEventListener('online',()=>{document.getElementById('offlineBanner')?.remove();flushEventQueue();if(activeView==='parent')loadFamilyConsole()})}
+function detectPlatform(){const ua=navigator.userAgent;let p=RUNTIME.label||'Web';if(RUNTIME.offline){$('platformChip').textContent=p;$('installHint').textContent='本机离线使用';$('installBtn').hidden=true;return}if(window.__TAURI_INTERNALS__)p=/Android/i.test(ua)?'🤖 Android':/iPhone|iPad/i.test(ua)?'📱 iOS':/Mac/i.test(ua)?'🍎 macOS':/Windows/i.test(ua)?'🪟 Windows':'🐧 Linux';else if(/iPhone|iPad/i.test(ua))p='📱 iOS Web';else if(/Android/i.test(ua))p='🤖 Android Web';$('platformChip').textContent=p;$('installHint').textContent=window.__TAURI_INTERNALS__?'登录同一账号，各终端共用成长记录。':'手机、平板与电脑共用同一网址。可通过浏览器添加到主屏幕或安装应用。'}
+function setupPWA(){if(RUNTIME.offline)return;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').disabled=false});$('installBtn').onclick=async()=>{if(window.__TAURI_INTERNALS__)return toast('当前已经是桌面或手机应用');if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else toast('请使用浏览器菜单中的“添加到主屏幕/安装应用”')};$('installBtn').disabled=false;if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});window.addEventListener('offline',()=>{const d=document.createElement('div');d.id='offlineBanner';d.className='offline-banner';d.textContent='📴 当前离线，成长记录仍会保存在本机';document.body.appendChild(d)});window.addEventListener('online',()=>{document.getElementById('offlineBanner')?.remove();flushEventQueue();if(activeView==='parent')loadFamilyConsole()})}
 $('emailRegister').onclick=emailRegister;$('emailLogin').onclick=emailLogin;$('googleLogin').onclick=googleLogin;$('resetPassword').onclick=resetPassword;$('resendVerify').onclick=resendVerify;$('refreshVerify').onclick=refreshVerify;$('localOnly').onclick=()=>{storage.setItem(LOCAL_ONLY_KEY,'1');hideAuth();updateAccountUI('本机模式')};$('openLogin').onclick=()=>{storage.removeItem(LOCAL_ONLY_KEY);showAuth()};$('syncNow').onclick=()=>pushCloud(true);$('pullCloud').onclick=()=>pullCloud(true);$('logoutAccount').onclick=logoutAccount;$('createInvite').onclick=createFamilyInvite;$('joinFamily').onclick=joinFamilyByCode;$('dailyChestButton').onclick=claimDailyReward;$('saveWeeklyGoal').onclick=saveWeeklyGoal;
-$$('[data-child]').forEach(b=>b.onclick=()=>{state.current=b.dataset.child;combo=1;$('comboValue').textContent='×1';render();loadDailyTasks();loadWeeklyReport()});$$('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));$('closeSkill').onclick=closeSkill;$('skillSheet').addEventListener('close',closeSkill);$('skillSheet').onclick=e=>{if(e.target===$('skillSheet'))closeSkill()};$('waterSkill').onclick=waterSelected;$$('[data-editor]').forEach(b=>b.onclick=()=>openEditor(b.dataset.editor));$$('[data-backup]').forEach(b=>b.onclick=exportData);$('addSkillBtn').onclick=()=>openEditor('skill');$('addSkillTop').onclick=()=>openEditor('skill');$('addTreeBtn').onclick=()=>openEditor('tree');$('addTreeTop').onclick=()=>openEditor('tree');$('formChild').onchange=()=>fillTrees();$('saveEdit').onclick=saveEditor;$('exportBtn').onclick=exportData;$('importInput').onchange=e=>{const f=e.target.files?.[0];if(f)importData(f);e.target.value=''};
-const roadmap=mountRoadmap({getChild:child,getContextKey:()=>String(currentUser?.uid||'local')+':'+state.current,onChange:()=>{save();render()},onPractice:id=>{const sk=allSkills().find(x=>x.id===id);if(!sk)return toast('这项技能暂时找不到，请重新打开');switchView('forest');openSkill(sk.ti,sk.si)},notify:toast});
-roadmap.load().then(data=>{skillLibrary=data;renderVisualState(child(),data)}).catch(()=>{});
+$$('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));$('closeSkill').onclick=closeSkill;$('skillSheet').addEventListener('close',closeSkill);$('skillSheet').onclick=e=>{if(e.target===$('skillSheet'))closeSkill()};$('waterSkill').onclick=waterSelected;$$('[data-editor]').forEach(b=>b.onclick=()=>openEditor(b.dataset.editor));$$('[data-backup]').forEach(b=>b.onclick=exportData);$('addSkillBtn').onclick=()=>openEditor('skill');$('addSkillTop').onclick=()=>openEditor('skill');$('addTreeBtn').onclick=()=>openEditor('tree');$('addTreeTop').onclick=()=>openEditor('tree');$('formChild').onchange=()=>fillTrees();$('saveEdit').onclick=saveEditor;$('exportBtn').onclick=exportData;$('importInput').onchange=e=>{const f=e.target.files?.[0];if(f)importData(f);e.target.value=''};
+const roadmap=mountRoadmap({getChild:child,getContextKey:()=>String(currentUser?.uid||'local')+':'+state.current,onChange:()=>{save();render()},onPractice:id=>{const sk=allSkills().find(x=>x.id===id);if(!sk)return toast('这项技能暂时找不到，请重新打开');if(activeView!=='home')switchView('forest');openSkill(sk.ti,sk.si)},notify:toast});
+function selectChild(id){
+  if(!Object.hasOwn(state.children,id))return;
+  state.current=id;
+  storage.setItem(DEVICE_CHILD_KEY,id);
+  combo=1;
+  $('comboValue').textContent='×1';
+  render();
+  if(currentUser?.emailVerified)loadDailyTasks();
+  loadWeeklyReport();
+}
+function renderProfileChoices(){
+  const entries=Object.entries(state.children);
+  $('profileChoices').innerHTML=entries.map(([id,c])=>`<button type="button" class="child ${id===state.current?'on':''}" data-child="${e(id)}" aria-pressed="${id===state.current}"><span class="mini">${e(c.avatar)}</span><span><b>${e(c.name)}</b><small>${c.age?e(c.age)+' 岁':''}</small></span></button>`).join('')+
+    '<button class="action profile-add" id="profileAdd" type="button" title="新建成长角色" aria-label="新建成长角色">＋</button>';
+  $('formChild').innerHTML=entries.map(([id,c])=>`<option value="${e(id)}">${e(c.name)}</option>`).join('');
+  $$('[data-child]').forEach(button=>button.onclick=()=>selectChild(button.dataset.child));
+  $('profileAdd').disabled=entries.length>=20;
+  $('profileAdd').onclick=()=>{$('profileForm').reset();$('profileDialog').showModal()};
+}
+$('cancelProfile').onclick=()=>$('profileDialog').close();
+$('profileForm').onsubmit=event=>{
+  event.preventDefault();
+  const fields=new FormData(event.currentTarget);
+  const name=String(fields.get('name')).trim();
+  const age=Number(fields.get('age'));
+  if(!name||!Number.isInteger(age)||age<4||age>120||Object.keys(state.children).length>=20)return;
+  const id='profile-'+recordId();
+  const trees=[{id:id+'-tree',name:'成长树',meta:'我的第一棵树',theme:'oak',height:0,skills:[]}];
+  state.children[id]={name,age,avatar:[...name][0],level:1,rank:'新芽',xp:0,coins:0,gems:0,height:0,streak:0,trees,reviewsHistory:[]};
+  $('profileDialog').close();
+  selectChild(id);
+};
+const realm=mountRealm($('realm'));
+const journey=mountJourney({
+  getChild:child,getContext:()=>String(currentUser?.uid||'local')+':'+state.current,getLibrary:()=>skillLibrary,
+  onSave:()=>{render();loadDailyTasks()},onSkill:id=>roadmap.open(id),onProject:id=>roadmap.openProject(id),realm
+});
+roadmap.load().then(data=>{skillLibrary=data;renderVisualState(child(),data);journey.render(dailyTasks)}).catch(()=>{});
 applyingCloud=true;render();applyingCloud=false;renderWeeklyReport(localWeeklyFallback());initTheme();detectPlatform();setupPWA();setEventQueue(eventQueue());updateAccountUI();setupSyncLifecycle();initAuth();
 })();
 </script>

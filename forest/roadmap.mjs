@@ -1,4 +1,5 @@
 import {icon} from './visual-icons.mjs';
+import {recordId} from './journey.mjs?v=28';
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function findChildSkill(child,card){const skills=child.trees.flatMap(t=>t.skills);return skills.find(x=>x.libraryId===card.id)||skills.find(x=>x.name===card.title||(card.aliases||[]).includes(x.name))}
 
@@ -84,7 +85,7 @@ export function mountRoadmap({getChild,getContextKey,onChange,onPractice,notify}
       const result=content.querySelector('#projectResult').value.trim(),reflection=content.querySelector('#projectReflection').value.trim();
       if(!result||!reflection)return notify('请写下实际结果，以及需要的帮助或下次的改进');
       const current=getChild().projects.find(x=>x.templateId===data.saveAttempt);
-      current.attempts.push({id:crypto.randomUUID(),at:new Date().toISOString(),result,reflection,source:'self-report'});onChange();drafts.delete(draftKey(data.saveAttempt));content.querySelector('#projectResult').value='';content.querySelector('#projectReflection').value='';notify('这次尝试已保存');project(data.saveAttempt);
+      current.attempts.push({id:recordId(),at:new Date().toISOString(),result,reflection,source:'self-report'});onChange();drafts.delete(draftKey(data.saveAttempt));content.querySelector('#projectResult').value='';content.querySelector('#projectReflection').value='';notify('这次尝试已保存');project(data.saveAttempt);
     }
   };
   async function open(id,kind='skill'){

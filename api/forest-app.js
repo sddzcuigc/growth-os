@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {join,extname} from 'node:path';
-const files=new Set(['index.html','themes.css','themes.mjs','forest-design.css','visual-design.mjs','visual-icons.mjs','runtime-config.js','sync-core.mjs','roadmap.mjs','skill-library.json','manifest.webmanifest','sw.js']);
+const files=new Set(['index.html','themes.css','themes.mjs','forest-design.css','visual-design.mjs','visual-icons.mjs','runtime-config.js','sync-core.mjs','roadmap.mjs','skill-library.json','manifest.webmanifest','sw.js','realm.css','realm.mjs','journey.mjs']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.txt':'text/plain; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 export default async function handler(req,res){
   if(!['GET','HEAD'].includes(req.method))return res.writeHead(405,{'allow':'GET,HEAD'}).end();

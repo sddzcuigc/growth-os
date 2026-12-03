@@ -10,4 +10,6 @@ data/*.sqlite-shm
 data/*.sqlite-wal
 qa/
 promo/
+release/
+.packaging-local/
 assets/voxel-hero.png
