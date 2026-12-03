@@ -69,7 +69,14 @@ s('digital-ai-request','digital','给 AI 一项清楚且可检查的任务','lea
 s('digital-ai-check','digital','核对 AI 回答中的三个事实','learn-source digital-ai-request','一段 AI 回答|浏览器','把回答拆成三条可核查的事实|要求或寻找各事实的原始来源|打开来源并核对是否真的支持|把错误、过时和无法核实分别标明|改写为只保留有依据的结论','逐条有核对结果|不会把语言流畅当作准确','unesco sift');
 s('digital-workflow','digital','把重复操作变成可复用清单','learn-breakdown digital-files','一个做过两次的简单任务','回看两次操作并列出相同步骤|写清每一步输入和输出|补上检查、异常和停止条件|请另一人照清单完成一次|按实际卡点删改，保存版本','另一人能按清单产出相同类型结果|异常时知道停止或求助','oecd jobSoftware');
 
-s('collab-ask','collaborate','用提问确认别人真正要什么','','一个同意交流的人|记录纸','先问最近一次遇到问题的具体经过|追问当时怎样处理|请对方指出最麻烦的一步|复述需求和你理解的完成条件|请对方纠正，不推销预设答案','记录的是实际经历|对方确认需求描述大致正确','usability');
+s('collab-ask','collaborate','问家人哪一步最麻烦','','纸和笔|一位愿意聊几分钟的家人',
+  '挑一件家里常做的小事，比如收拾第二天要带的物品|问“你上次收拾东西是怎么开始的？”请对方讲那一次|接着问“那次最麻烦的是哪一步？”等对方说完|用一句话说回去，比如“你是说早上经常找不到钥匙，对吗？”|如果对方说你听错了，按他的话改一改，记下最后确认的一句',
+  '纸上有一件真实发生过的小事|对方听了你的复述，确认或纠正了一处','usability',{
+    aliases:['用提问确认别人真正要什么'],
+    example:'家人说：“清单我记得看，是出门时想不起钥匙放哪。”我就把“需要一张新清单”改成“出门前能找到钥匙”。',
+    practice:{guided:'可以请大人先问第一句，你来问第二句。',independent:'换一件常做的小事，自己听完再复述。'},
+    review:{exampleDays:[3],note:'下次听到“太麻烦了”，试着问一句“上次是哪一步麻烦？”'}
+  });
 s('collab-request','collaborate','提出一个清楚的合作请求','','一件需要协作的小事','描述已经发生的具体情况|说明自己希望完成什么|提出对方可以执行的一项请求|听取对方的时间与条件|确认双方各做什么、何时再碰面','请求具体且对方理解|双方分工有明确约定','oecd emotions');
 s('collab-plan','collaborate','为一个小项目分工并安排下一步','learn-breakdown collab-request','项目目标|纸卡或看板','写下项目成果与完成日期|把工作列成可以检查的小项|每项约定一名负责人|把事项放进未开始、进行中、已完成三列|结束时检查阻碍并确定下一步','每项工作能找到负责人和结果|没有只用忙了多久代替完成','oecd jobBusiness');
 s('collab-check','collaborate','按事先条件检查一份作品','','一份作品|完成条件清单','先写下作品应满足的三项条件|逐项实际使用或检查|分别记录通过、未通过和不确定|找到最影响结果的一项问题|修正后按原条件重新检查','有实际检查结果和改进前后对照|不确定处没有被写成通过','tests feedback');
@@ -95,12 +102,52 @@ s('data-chart','data','选择一张不误导读者的图','data-clean digital-ta
 s('data-check','data','检查一个数据结论能否成立','data-query learn-source','一条分析结论|原始记录','把结论拆成可核对的数量关系|追溯到原始行或原始来源|改变一个合理筛选条件比较结果|列出缺失和样本选择限制|将不支持的判断改成不确定','能追溯输入与计算|不把相关变化直接当成因果','jobData sift');
 s('data-report','data','交付一份可以复算的短分析','data-chart data-check','分析表格|图表|原始资料','先写一句直接回答问题的结论|附关键数字与图|说明采用的数据和计算步骤|列出限制和可能改变结论的条件|请另一人按说明复算一个数字','结论、依据和限制相连|至少一个关键数字被别人复核','jobData');
 
-s('design-interview','design','观察一次真实操作并记录卡点','collab-ask','同意参与的人|一个真实任务','请对方回忆最近一次实际经历|给出任务，暂不教他怎样操作|记录停顿、误点和求助|用开放问题追问原因|把事实和自己的猜测分开','至少一个卡点来自实际行为|记录没有替受访者编造动机','usability jobDesign');
-s('design-flow','design','画出从开始到结果的操作流程','design-interview learn-breakdown','纸笔|访谈记录','写出用户起点和最终结果|列出每一步选择和操作|标注可能失败的位置|删掉不影响完成任务的步骤|请另一人沿流程走一遍','流程有成功和失败出口|每一步对用户有明确用途','jobDesign');
-s('design-prototype','design','做一份可以演示的纸面或点击原型','design-flow','纸张或原型工具','只画完成一项任务所需页面|把按钮文字写成具体动作|给每次操作准备下一画面|补上空白和失败提示|请同伴实际走完而非只看截图','可以从开始走到结果|关键按钮有真实后续画面','usability');
-s('design-test','design','用三次观察修正同一个原型','design-prototype','原型|同意参与的目标用户','准备同一个真实任务|不提前提示按钮位置|记录每次完成、卡住和误解|选择最影响完成的一处修改|用新一次操作复验修改','保留前后行为差异|不把三个人的结果当成普遍统计结论','usability');
-s('design-readable','design','检查文字、对比度与键盘操作','design-prototype','页面或原型|对比度检查工具','列出所有正文与背景组合|用工具检查普通文字至少 4.5:1 的对比度目标|把仅靠颜色的状态补成文字或图形|放大文字检查是否裁切|用键盘走完主要操作','低对比文字已处理|状态不只靠颜色|主要操作可通过键盘到达','contrast');
-s('design-handoff','design','把设计交给另一人正确实现','design-test design-readable','原型|操作与状态说明','给出目标和关键用户任务|标注页面顺序、组件和文字|说明加载、失败及空白状态|与实现者核对有歧义之处|拿实际实现按同一任务验收','别人知道怎样处理异常状态|最后验收实际实现而非只看设计稿','jobDesign');
+s('design-interview','design','请家人试填一张阅读卡，看看他停在哪儿','collab-ask',
+  '纸和笔|一张写着“书名、读到第几页”的纸卡|一本书',
+  '找一个愿意花两分钟帮忙的家人，说“我想看看这张卡好不好填，你愿意试一下吗？”|把书翻到任意一页，和卡一起给对方。说“请记下这本书叫什么、读到了哪一页。”|先看他怎么做。要是停住、填错位置或开口求助，就记下他刚才做了什么|等他填完或决定停下，再问“你刚才在找什么？”把听到的一句话记下来|纸上分两行，第一行写“我看到或听到的”，第二行写“我猜的”。顺利填完也照实写',
+  '留下一个看得见的动作或一句对方实际说过的话|读记录的人能分清发生了什么、你在猜什么',
+  'usability jobDesign',{
+    aliases:['观察一次真实操作并记录卡点','观察使用','试用观察'],
+    adultSupport:'可以请家人代写你说的记录。对方不想试或想停，可以结束。',
+    example:'我看到他翻了两次书，又问：“页码填这里吗？”我猜卡上的两栏离得太近。下次把两栏分开一些，请另一个人试填。',
+    practice:{guided:'第一次只记一个动作或一句话就够了。',independent:'也可以请人照着你写的三条规则玩一个小游戏。'},
+    review:{exampleDays:[3],note:'下次先看对方怎么做，等他停下来再问。'}
+  });
+s('design-flow','design','把填阅读卡的过程画成三格','design-interview learn-breakdown','纸和笔|刚刚写下的试填记录',
+  '画第一格：桌上有一本书和一张空白卡|画第二格：找书名、找页码，然后填上去|画第三格：放好卡，下次还能凭卡翻回那一页|在家人真正停过的地方画一个圈。如果一路顺利，就在他先看的地方画个箭头|请家人指着图讲一遍。有一格讲不懂，就补一个动作',
+  '三格图从空白卡画到下次找到页码|圈或箭头来自试填时看到的实际动作','jobDesign',{
+    aliases:['画出从开始到结果的操作流程'],
+    practice:{guided:'先画三个框，请家人帮你写每格的标题。',transfer:'换成借书或整理笔袋，也画三格。'},
+    review:{exampleDays:[3],note:'遇到一件难讲清的事，先画开头和结尾。'}
+  });
+s('design-prototype','design','画一张能直接试填的新版阅读卡','design-flow','两张纸|纸和笔|先前的试填记录',
+  '拿出第一张卡，圈出你最想改的一处|在第二张纸上画新版，留出填写书名和页码的空格|页码旁可以写一个短例子，如“第 23 页”|自己先填一本书，把写不下或看错的地方改好|请家人填另一本书，填完后请他拿着卡翻回记下的那一页',
+  '有一张真的可以填的新版纸卡|填完的卡能帮人找回那一页','usability',{
+    aliases:['做一份可以演示的纸面或点击原型'],
+    practice:{guided:'用两张便签分别当书名栏和页码栏，先摆摆看。',transfer:'做一张能直接填写的借物卡。'},
+    review:{exampleDays:[3],note:'把新版卡放在书旁，下次读完就用一次。'}
+  });
+s('design-test','design','改阅读卡的一处，再请人试填','design-prototype','阅读卡的两版草稿|书|一位愿意试填的家人或朋友',
+  '把两版卡摆在一起，选一处你改过的地方|请对方“记下这本书叫什么和这次读到哪儿”，让对方自己填|记下他在哪一栏停住、问了什么，或是不是顺利填完|如果方便，请一位没看过新版的人试同样的事，给他另一本书|并排写两句“改前我看到……”和“改后我看到……”，决定要不要保留这次改动',
+  '留下改过的地方和一次实际试填结果|如果两次都顺利，也如实写下','usability',{
+    aliases:['用三次观察修正同一个原型'],
+    practice:{guided:'只比较一处，例如“页码”两个字的位置。',transfer:'用同样的方法试试自制的游戏规则卡。'},
+    review:{exampleDays:[3],note:'下一次改之前，先写自己想解决的是哪一个动作。'}
+  });
+s('design-readable','design','让阅读卡上的字更容易看清','design-prototype','阅读卡草稿|深色笔|一位愿意看一眼的家人',
+  '把卡放在平时读书的地方，按平时的距离看|请家人指出“书名”和“读到第几页”各在哪里|看不清的字用深色笔重写，或者把两个空格分开一点|如果用颜色作标记，给两栏都写上名字|请家人在平时的光线下再看一次，说说两栏各填什么',
+  '别人能指出两栏各填什么|两栏都有文字，看不出颜色也能分清','contrast',{
+    aliases:['检查文字、对比度与键盘操作'],
+    practice:{guided:'先只比较浅灰字和黑字，看哪张更容易读。',transfer:'用同样的方法看看自己写的书包清单。'},
+    review:{exampleDays:[3],note:'给别人写完一张卡，放到实际要用的地方读一遍。'}
+  });
+s('design-handoff','design','让家人照着你的样卡再做一张','design-test design-readable','最后一版阅读卡|空白纸|一位愿意帮忙的家人',
+  '把你喜欢的新版卡留作样张|在旁边写下要保留的两件事，比如“上面写书名，下面留一行写页码”|把样张、说明和空白纸给家人，请他按说明另做一张|拿新卡填一本书和一个页码，再翻回那一页|把对方问过的一件事补进说明，再把样张和说明夹在一起',
+  '另一人能照样张和说明做出一张能用的阅读卡|你能从新卡上的页码找到同一页','jobDesign',{
+    aliases:['把设计交给另一人正确实现'],
+    practice:{guided:'只写两条最要紧的说明。',transfer:'选一张自己做的记分卡，留一份别人能照着做的样张。'},
+    review:{exampleDays:[3],note:'下次要再做一张时，先读自己的说明。'}
+  });
 
 s('engineering-question','engineering','把好奇变成可以试验的问题','learn-breakdown','一种纸制小物|纸笔','观察并记录一个现象|写成可比较的问题|选出一次只改变的一个条件|列出需要保持相同的条件|写下怎样判断结果','变量与比较标准清楚|试验可以在现有条件下实际完成','nasa');
 s('engineering-measure','engineering','用同一方法重复测量三次','engineering-question digital-table','尺或计时器|记录表','明确测量对象、单位和起止位置|先练习使用工具|按同一方法测三次|保留每次原始值，不只写最好一次|解释差异和工具限制','三次数据和单位齐全|他人能按相同方法测量','nasa');
@@ -128,7 +175,9 @@ const projects=[
   {id:'learning-exhibit',title:'做一份身边植物观察小册',skillIds:['learn-breakdown','learn-source','learn-recall','digital-files','collab-present'],steps:['选两三种常见植物和一个想回答的问题','记录现场观察，不采食不认识的植物','查找并核对名称来源，标明不确定','整理成含图、文字和来源的小册','向家人展示并回答一个追问'],deliverable:'可阅读的小册、来源和仍不确定的问题'},
   {id:'software-list',title:'做一个家里能使用的采购清单网页',skillIds:['software-html','software-css','software-js','software-storage','software-tests','software-release','digital-ai-check'],steps:['问清家人如何记清单和最麻烦的一步','实现新增、删除、保存和导出','在手机与电脑检查实际操作','测试空输入、刷新与错误备份','请家人实际使用，记录一个改进并交付'],deliverable:'可用网页、测试和一份改动说明'},
   {id:'data-shopping',title:'用真实或明确标注的样例记录分析采购',skillIds:['data-question','data-clean','data-query','data-chart','data-check','data-report'],steps:['先确定一个范围明确的问题','取得许可后使用去标识记录，或标明样例','保留原始表并清理异常','计算、制图并复核一个关键数字','交付一页结论和数据不足之处'],deliverable:'原始与清理数据、查询、图表和可复算结论'},
-  {id:'design-reading',title:'设计并测试一份阅读记录工具',skillIds:['design-interview','design-flow','design-prototype','design-test','design-readable','design-handoff'],steps:['观察一位愿意参与的人实际记录阅读','只选一个明确问题','制作纸面或点击原型','用同一任务观察使用并修正','写清实现要求，检查实际结果'],deliverable:'原型、观察记录、修订与实现说明'},
+  {id:'design-reading',title:'做一张家人用得上的阅读卡',skillIds:['design-interview','design-flow','design-prototype','design-test','design-readable','design-handoff'],
+    steps:['先画一张纸卡，留两个空格写书名和页码','找一位愿意试的家人，给他一本书和卡，请他记下书名和读到哪一页','记下对方实际停在哪儿、看哪一栏或问了什么','只改一处，例如把页码栏移开一点，再请人试填','留好第一版和改完的一版，用一句话说明你为什么改'],
+    deliverable:'一张填完能翻回原页的阅读卡、改前改后的两张纸卡、一句改动理由'},
   {id:'engineering-helicopter',title:'改进一架纸直升机并解释证据',skillIds:['engineering-question','engineering-measure','engineering-build','engineering-compare','engineering-reproduce','engineering-iterate'],steps:['按来源模板制作基准模型','确定只改变的一个条件','对两种方案按同样方法各测三次','比较全部数据并保留失败结果','让另一人复现并展示下一轮改进'],deliverable:'两个模型、六次原始测量和复现说明',adultSupport:'剪刀、释放高度和场地由成人确认。'},
   {id:'teaching-bag',title:'教另一人学会一项生活小技能',skillIds:['teaching-goal','teaching-demo','teaching-retrieval','teaching-feedback','teaching-transfer','teaching-mini','life-bag'],steps:['与对方确认愿意学哪项技能','写清完成标准并做简短示范','让对方自己做，观察困难','给一条可使用的改进建议','换个情境再试，并复盘教学'],deliverable:'学习者的实际表现、帮助情况与教学反思'},
   {id:'business-market',title:'办一次使用代币的模拟小集市',skillIds:['business-need','business-cost','business-offer','business-stock','business-trial','business-review'],steps:['先了解参与者真实需要，再决定样品','列成本与库存，写清模拟规则','展示样品，让参与者自主选择','记录每笔代币交易和差错处理','核对数量与成本，决定下一轮改进'],deliverable:'模拟交易记录、库存核对、成本和改进方案',adultSupport:'由成人组织；模拟练习不作为真实付费需求或经营资格证明。'}
@@ -148,7 +197,7 @@ const routes=[
     ['business-route','经营与运营','jobBusiness',['business-need','business-cost','business-offer','business-stock','business-trial','business-review'],'business-market']
   ].map(([id,title,job,ids,projectId])=>({id,title,kind:'career',sourceIds:[job,'wef'],note:'职业兴趣与基础实践路线，不等于完整培养方案、执业资格或就业保证。',stages:[{title:'基础与问题',skillIds:ids.slice(0,2)},{title:'动手与检验',skillIds:ids.slice(2,4)},{title:'复现与交付',skillIds:ids.slice(4)},{title:'完整项目',projectId}]}))
 ];
-const data={schemaVersion:1,version:'2026-10-21.v2',title:'成长森林：具体技能与项目路线',checkedAt:'2026-10-20',editorialStatus:'来源核对后的原创练习设计，尚未通过真实儿童教学效果验证',futureNote:'根据教育框架、职业任务与当前趋势构建的可修订路线；不是对未来职业的确定预测，也不要求每个孩子学完所有路线。',methodNote:'参考来源不等于本卡获机构认证。不存在对所有年龄、任务和情境都普遍最好的单一学习法。先示范、自己尝试、具体反馈、延后复习、换情境应用作为可调整起点。',audienceNote:'从已有能力与兴趣选择；低龄由成人示范和帮助，进阶技能按前置能力自选。涉及热、刀具或外出均标注成人支持。',categories,sources,skills,projects,routes};
+const data={schemaVersion:1,version:'2026-12-03.v3',title:'成长森林：具体技能与项目路线',checkedAt:'2026-10-20',editorialStatus:'来源核对后的原创练习设计，尚未通过真实儿童教学效果验证',futureNote:'根据教育框架、职业任务与当前趋势构建的可修订路线；不是对未来职业的确定预测，也不要求每个孩子学完所有路线。',methodNote:'参考来源不等于本卡获机构认证。不存在对所有年龄、任务和情境都普遍最好的单一学习法。先示范、自己尝试、具体反馈、延后复习、换情境应用作为可调整起点。',audienceNote:'从已有能力与兴趣选择；低龄由成人示范和帮助，进阶技能按前置能力自选。涉及热、刀具或外出均标注成人支持。',categories,sources,skills,projects,routes};
 const allIds=new Set(skills.map(x=>x.id));if(allIds.size!==skills.length)throw new Error('Duplicate skill id');
 for(const sk of skills){if(sk.steps.length<5||sk.criteria.length<1)throw new Error('Incomplete card '+sk.id);for(const id of sk.prerequisites)if(!allIds.has(id))throw new Error('Unknown prerequisite '+id);for(const id of sk.sourceIds)if(!sources[id])throw new Error('Unknown source '+id)}
 const visiting=new Set(),done=new Set();function visit(id){if(visiting.has(id))throw new Error('Prerequisite cycle '+id);if(done.has(id))return;visiting.add(id);for(const p of skills.find(x=>x.id===id).prerequisites)visit(p);visiting.delete(id);done.add(id)}for(const sk of skills)visit(sk.id);
@@ -158,7 +207,7 @@ await writeFile(new URL('skill-library.json',root),JSON.stringify(data,null,2)+'
 await mkdir(new URL('../docs/forest/',root),{recursive:true});
 let md='# 成长森林：通用技能与职业路线\n\n核对日期：2026-10-20。'+data.futureNote+'\n\n'+data.editorialStatus+'。'+data.methodNote+'\n\n';
 md+='## 路线总览\n\n| 路线 | 顺序 |\n|---|---|\n'+routes.map(r=>'|'+r.title+'|'+r.stages.map(st=>(st.skillIds||[]).map(id=>skills.find(sk=>sk.id===id).title).join('、')+(st.projectId?projects.find(p=>p.id===st.projectId).title:'')).join(' → ')+'|').join('\n')+'\n\n';
-for(const cat of categories){md+='## '+cat.title+'\n\n';for(const sk of skills.filter(x=>x.categoryId===cat.id)){md+='### '+sk.title+'\n\n编号：'+sk.id+'；前置：'+(sk.prerequisites.map(id=>skills.find(x=>x.id===id).title).join('、')||'无')+'。\n\n准备：'+sk.materials.join('、')+'。\n\n'+sk.steps.map((x,i)=>(i+1)+'. '+x+'。').join('\n')+'\n\n检验：'+sk.criteria.join('；')+'。\n\n练习：'+sk.practice.guided+sk.practice.independent+sk.practice.transfer+'\n\n'+(sk.adultSupport?'成人支持：'+sk.adultSupport+'\n\n':'')+'参考：'+sk.sourceIds.map(id=>'['+sources[id].title+']('+sources[id].url+')').join('、')+'。操作卡为原创练习设计，来源用于方法或领域参考。\n\n'}}
+for(const cat of categories){md+='## '+cat.title+'\n\n';for(const sk of skills.filter(x=>x.categoryId===cat.id)){md+='### '+sk.title+'\n\n编号：'+sk.id+'；前置：'+(sk.prerequisites.map(id=>skills.find(x=>x.id===id).title).join('、')||'无')+'。\n\n准备：'+sk.materials.join('、')+'。\n\n'+sk.steps.map((x,i)=>(i+1)+'. '+x+'。').join('\n')+'\n\n检验：'+sk.criteria.join('；')+'。\n\n练习：'+Object.values(sk.practice).join('')+'\n\n'+(sk.example?'记录示例。'+sk.example+'\n\n':'')+(sk.adultSupport?'成人支持：'+sk.adultSupport+'\n\n':'')+'参考：'+sk.sourceIds.map(id=>'['+sources[id].title+']('+sources[id].url+')').join('、')+'。操作卡为原创练习设计，来源用于方法或领域参考。\n\n'}}
 md+='## 真实项目\n\n';for(const p of projects){md+='### '+p.title+'\n\n调用技能：'+p.skillIds.map(id=>skills.find(x=>x.id===id).title).join('、')+'。\n\n'+p.steps.map((x,i)=>(i+1)+'. '+x+'。').join('\n')+'\n\n成果：'+p.deliverable+'。\n\n'+(p.adultSupport?p.adultSupport+'\n\n':'')}
 md+='## 来源使用边界\n\nO*NET 的职业任务用于选择实践范围；WEF 是趋势信号；OECD 与 UNESCO 用于能力方向；官方操作文档用于相应工具步骤；研究与方法指南用于设计练习。未复制整套第三方课程、图谱或配图。全部练习仍需按年龄与真实使用反馈修订。\n\n';
 await writeFile(new URL('../docs/forest/通用技能与职业路线_具体操作版.md',root),md);

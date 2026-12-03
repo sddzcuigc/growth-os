@@ -39,7 +39,7 @@ final class ForestApp: NSObject, NSApplicationDelegate, WKNavigationDelegate, WK
         let request = URLRequest(url: URL(string: address + "/forest-launcher-health")!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 0.4)
         URLSession.shared.dataTask(with: request) { data, _, _ in
             DispatchQueue.main.async {
-                if data.flatMap({ String(data: $0, encoding: .utf8) }) == "growth-forest-offline-v29" {
+                if data.flatMap({ String(data: $0, encoding: .utf8) }) == "growth-forest-offline-v29.0.1" {
                     self.web.load(URLRequest(url: URL(string: self.address + "/forest/")!))
                 } else {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.waitUntilReady(retries - 1) }

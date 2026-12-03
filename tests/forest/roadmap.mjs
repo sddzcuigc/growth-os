@@ -28,5 +28,11 @@ const merged=mergeSnapshots(base,left,right);
 assert.deepEqual(merged.conflicts,[]);
 assert.equal(merged.state.children.hu.projects[0].attempts.length,2);
 assert.throws(()=>addLibrarySkill(child,library,'does-not-exist'));
+const observation=library.skills.find(skill=>skill.id==='design-interview');
+assert.match(observation.example,/我看到.+我猜/);
+assert.match(observation.steps.join(' '),/你刚才在找什么/);
+const oldObservation={trees:[{skills:[{id:'old-observation',name:'观察一次真实操作并记录卡点',reviews:3}]}]};
+assert.equal(addLibrarySkill(oldObservation,library,observation.id).id,'old-observation');
+assert.equal(oldObservation.trees[0].skills[0].reviews,3);
 for(const sk of library.skills){assert.ok(sk.steps.length>=5);assert.ok(sk.criteria.length);for(const ref of sk.sourceIds)assert.ok(library.sources[ref])}
 console.log('Roadmap PASS: stable skill references, no duplicate imports, original history preserved, project attempts merge, planning gives no rewards');

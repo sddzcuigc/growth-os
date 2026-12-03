@@ -20,7 +20,7 @@ import (
 var bundled embed.FS
 
 const defaultAddress = "127.0.0.1:8787"
-const identity = "growth-forest-offline-v29"
+const identity = "growth-forest-offline-v29.0.1"
 
 func main() {
 	address := flag.String("listen", defaultAddress, "HTTP listener address")
